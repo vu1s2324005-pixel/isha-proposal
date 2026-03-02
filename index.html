@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Isha ❤️</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+text-align:center;
+background:#ffeff5;
+overflow:hidden;
+}
+
+.page{
+display:none;
+padding:40px;
+animation:fade 1s;
+}
+
+.active{
+display:block;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+button{
+padding:12px 30px;
+font-size:18px;
+border:none;
+border-radius:12px;
+margin:10px;
+cursor:pointer;
+}
+
+#yes{
+background:#ff3e6c;
+color:white;
+}
+
+#no{
+background:#777;
+color:white;
+position:relative;
+}
+
+img{
+width:80%;
+max-width:380px;
+border-radius:20px;
+margin:10px;
+box-shadow:0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+bottom:-10px;
+color:red;
+font-size:20px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-100vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- hearts container -->
+<div id="hearts"></div>
+
+<!-- Page 1 -->
+
+<div class="page active" id="page1">
+
+<h1>Welcome ❤️</h1>
+<h3>Someone special has something to say...</h3>
+
+<button onclick="nextPage(2)">Enter</button>
+
+</div>
+
+
+<!-- Page 2 -->
+
+<div class="page" id="page2">
+
+<h2>Our Beautiful Memories</h2>
+
+<img src="photo1.jpg">
+<img src="photo2.jpg">
+
+<br><br>
+
+<button onclick="nextPage(3)">Next</button>
+
+</div>
+
+
+<!-- Page 3 Proposal -->
+
+<div class="page" id="page3">
+
+<h1>Isha ❤️</h1>
+
+<h2>I Love You</h2>
+
+<h3>Will you marry me and be mine forever?</h3>
+
+<button id="yes" onclick="nextPage(4)">Yes</button>
+
+<button id="no">No</button>
+
+</div>
+
+
+<!-- Page 4 -->
+
+<div class="page" id="page4">
+
+<h1>Thank You ❤️</h1>
+
+<h2>Forever Starts Today</h2>
+
+<p>
+
+Every moment with you is magical.  
+I promise to love you forever and always.
+
+</p>
+
+<h3>❤️ I Love You Forever ❤️</h3>
+
+</div>
+
+
+<script>
+
+function nextPage(page){
+
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+
+document.getElementById("page"+page).classList.add("active");
+
+}
+
+/* moving NO button */
+
+const noBtn=document.getElementById("no");
+
+noBtn.addEventListener("mouseover",function(){
+
+const x=Math.random()*300;
+const y=Math.random()*200;
+
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+
+});
+
+/* floating hearts */
+
+function createHeart(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.fontSize=(Math.random()*20+10)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},6000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
